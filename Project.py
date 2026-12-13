@@ -128,19 +128,19 @@ class BudgetTracker:
         return matches
     # ---------- Recursive binary search by date ----------
     def find_transactions_by_date(self, target_date: str) -> list:
-    # On the very first call, start with the full list of transactions
-        if transactions is None:
-            transactions = self.transactions
-    # Base case: stop when the list is empty
-        if len(transactions) == 0:
-            return []
-    # Recursive call on the rest of the list (everything after the first item)
-        matches = self.find_transactions_by_date(target_date, transactions[1:])
-    # Check the first item in the current list
-        if transactions[0].date == target_date:
-            return [transactions[0]] + matches
-        else:
-            return matches
+        def search(transactions: list) -> list:
+            # Base case: stop when the list is empty
+            if len(transactions) == 0:
+                return []
+            # Recursive call on the rest of the list (everything after the first item)
+            matches = search(transactions[1:])
+            # Check the first item in the current list
+            if transactions[0].date == target_date:
+                return [transactions[0]] + matches
+            else:
+                return matches
+        # On the very first call, start with the full list of transactions
+        return search(self.transactions)
     # ---------- Export / save / load ----------
     def export_report(self, filename: str) -> None:
         file = open(filename, "w")
