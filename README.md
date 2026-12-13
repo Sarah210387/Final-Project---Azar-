@@ -46,7 +46,7 @@ The date must be written as MM/DD/YYYY. Negative numbers represent expenses and 
 
 Demo Screenshots
 
-All sequential demo screenshots covering loading transactions, setting an over-budget limit, viewing the 12-month spending matrix, matching refunds, searching by date, and saving/reloading a session are saved in demo screenshot.pdf (see Files in Repositories)
+All sequential demo screenshots covering loading transactions, setting an over-budget limit, viewing the 12-month spending matrix, matching refunds, searching by date, and saving/reloading a session are saved in demo screenshots.pdf (see Files in Repositories)
 
 Known Issues and Limitations
 
